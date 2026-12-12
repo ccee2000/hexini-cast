@@ -39,7 +39,7 @@
 
 APK 发布在本仓库的 [Releases](https://github.com/ccee2000/hexini-cast/releases) 页面：
 
-1. 在 Releases 中下载最新版 `HexiniCast-1.11.300.apk`（当前为调试签名包，正式版将换成签名 Release 包）。
+1. 在 Releases 中下载最新版 `HexiniCast-1.11.300.apk`（使用作者自有 release 密钥签名；若此前装过 debug 调试包，需先卸载旧包再安装，之后同一密钥签名的新版本可直接覆盖升级）。
 2. 安装时按系统提示允许「未知来源 / 安装未知应用」。
 3. 首次进入按提示授权相册、视频与局域网访问。
 
@@ -99,7 +99,7 @@ APK 内打包了以下开源组件，按其各自许可证发布：
 
 The APK is published on the repository's [Releases](https://github.com/ccee2000/hexini-cast/releases) page:
 
-1. Download the latest `HexiniCast-1.11.300.apk` from Releases (currently a debug-signed package; future stable builds will use a signed release package).
+1. Download the latest `HexiniCast-1.11.300.apk` from Releases (signed with the author's own release key; if you previously installed a debug build, uninstall it first — later builds signed with the same key can be installed as an update).
 2. Allow "unknown sources / install unknown apps" when prompted.
 3. Grant photo, video and LAN access on first launch.
 
