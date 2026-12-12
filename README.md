@@ -45,8 +45,7 @@ APK 发布在本仓库的 [Releases](releases) 页面（发布时替换为实际
 | 浅色模式 | 深色模式 |
 | --- | --- |
 | ![主界面-浅色](docs/screenshots/screenshot_main_light.png) | ![主界面-深色](docs/screenshots/screenshot_main_dark.png) |
-
-> 已选文件队列界面待使用干净的演示素材重新截图后补充。
+| ![队列-浅色](docs/screenshots/screenshot_queue_light.png) | ![队列-深色](docs/screenshots/screenshot_queue_dark.png) |
 
 ## 已知限制
 
