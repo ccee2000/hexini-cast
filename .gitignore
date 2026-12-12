@@ -1,0 +1,11 @@
+# ===== APK 走 GitHub Release 附件，不进仓库 =====
+release/*.apk
+
+# ===== Release 描述草稿，仅本地使用，不公开 =====
+RELEASE_NOTES.md
+
+# ===== 系统 / IDE =====
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
