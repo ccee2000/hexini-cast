@@ -8,6 +8,9 @@
 - UI / 界面：English / 中文 bilingual, light & dark follow system / 浅色、深色跟随系统
 - Status / 状态：Personal hobby project; **source code is not public yet. This repo only distributes the APK; All Rights Reserved.** 个人业余作品，**源码暂不公开，本仓库仅提供 APK 下载，保留所有权利**。
 
+> In my spare time, out of a love for design, photography and programming, I built this casting app with AI. Thanks for checking this out; feel free to reach out with any feedback.
+> 闲暇之余，出于对设计、摄影、编程的爱好，我借助 AI 做了这款投屏轮播小工具。谢谢你愿意点开看看，有问题或建议欢迎随时联系～
+
 [English](#english) · [中文](#中文)
 
 ## English
