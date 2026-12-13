@@ -58,6 +58,8 @@ APK 发布在本仓库的 [Releases](https://github.com/ccee2000/hexini-cast/rel
 - 杜比视界 profile 5（IPT 色彩）片源强走 HEVC 基础层会偏色，profile 8 解码正确。
 - DLNA 设备能否自动切下一条，取决于电视 / 盒子是否支持相应 AVTransport 指令。
 - 电脑模式（2560×1440 桌面）下窗口尺寸跟随桌面，画面等比缩放，不变形。
+- 高码率片在部分旧机型上经局域网 SMB 直读可能缓冲不足、起播卡顿或黑屏（实测部分 ColorOS 机型，码率越高越明显；同一 Wi-Fi 下较强机型正常）。这类片建议先存到手机本地再播放。
+- 部分机型系统未注册 AC3 / E-AC3 / DTS 音频解码器，对应音轨可能无声（画面不受影响）；AAC / MP3 / Opus / FLAC 等常见编码正常。
 
 ### 第三方组件
 
@@ -118,6 +120,8 @@ The APK is published on the repository's [Releases](https://github.com/ccee2000/
 - Dolby Vision profile 5 (IPT) sources pushed to the HEVC base layer may look off-color; profile 8 decodes correctly.
 - Whether a DLNA device advances to the next item automatically depends on whether the TV / box supports the relevant AVTransport commands.
 - In desktop (2560×1440) mode the window follows the desktop size; the picture scales proportionally without distortion.
+- High-bitrate sources may buffer insufficiently, stall, or fail to start on some older devices when streamed directly over SMB (observed on some ColorOS-based devices; the higher the bitrate, the more likely it happens; stronger devices on the same Wi-Fi work fine). On such devices, save the video to local storage first.
+- Some devices do not register AC3 / E-AC3 / DTS audio decoders, so those tracks may play silently (the picture is unaffected); common codecs such as AAC / MP3 / Opus / FLAC work normally.
 
 ### Third-party components
 
