@@ -1,14 +1,87 @@
 # Hexini Cast · 河西尼投屏
 
-> 把手机里、局域网共享里的照片和视频投到大屏或电视，按原始比例欣赏高清画面。
 > Cast photos and videos from your phone and local-network shares to a big screen or TV, in their original aspect ratio.
+> 把手机里、局域网共享里的照片和视频投到大屏或电视，按原始比例欣赏高清画面。
 
-- 当前版本 / Current version：`1.11.300`（versionCode `351`）
-- 最低系统 / Minimum OS：Android 10（API 29）及以上 / and above
-- 界面 / UI：中文 / English 双语，浅色 / 深色跟随系统 / bilingual, light & dark follow system
-- 状态 / Status：个人业余作品，**源码暂不公开，本仓库仅提供 APK 下载，保留所有权利（All Rights Reserved）**。 Personal hobby project; **source code is not public yet. This repo only distributes the APK; All Rights Reserved.**
+- Current version / 当前版本：`1.11.300`（versionCode `351`）
+- Minimum OS / 最低系统：Android 10（API 29）及以上 / and above
+- UI / 界面：English / 中文 bilingual, light & dark follow system / 浅色、深色跟随系统
+- Status / 状态：Personal hobby project; **source code is not public yet. This repo only distributes the APK; All Rights Reserved.** 个人业余作品，**源码暂不公开，本仓库仅提供 APK 下载，保留所有权利**。
 
-[中文](#中文) · [English](#english)
+[English](#english) · [中文](#中文)
+
+## English
+
+### Features
+
+- **Multiple casting channels**: direct playback in a standalone window on an external display (HDMI / wired display), system wireless-display mirroring, and local-network DLNA push.
+- **Multiple file sources**: local gallery / file picker; SMB shared folders on your computer (streamed on demand, no full download).
+- **Playback queue**: multi-select to queue, play sequentially, optional loop mode, adjustable image dwell time (3 / 5 / 10 s or custom); the inline video bar supports pause / stop / seek.
+- **External-display output**: a standalone `Presentation` window on the secondary screen renders 1:1 at the panel's physical resolution; photos are rotated per EXIF and never stretched.
+- **Direct video decoding**: `MediaExtractor + MediaCodec` output to a `SurfaceView` keeps the source's original resolution; portrait sources are rotated, not squashed.
+- **mkv / AC3 fallback**: a minimal built-in Matroska demuxer feeds AC3 / EAC3 tracks to the system decoder; used when the system extractor drops audio, falling back to the system player if it fails.
+- **DLNA push**: SSDP scans TVs / boxes on the LAN; a local HTTP service registers files and pushes them over AVTransport with on-demand streaming.
+
+### Casting channels
+
+| Channel | Source | Notes |
+| --- | --- | --- |
+| External / wired display | App plays back directly in a window on the secondary screen | Output at the panel's real resolution — a 4K panel gets 3840×2160, no downscaling |
+| Wireless display | System screen mirroring | The system mirrors the whole screen; there is usually no dedicated audio track, so sound may come from the phone speaker |
+| Local-network DLNA | File URL pushed to the TV | The TV fetches and decodes the stream itself; photos / videos only, no screen mirroring, aspect ratio decided by the TV |
+
+### Requirements
+
+- Phone and TV / big screen on the same Wi-Fi LAN (DLNA / SMB).
+- Grant photo, video and LAN access on first launch; for long playlists, allow background activity and disable battery optimization.
+
+### Download & install
+
+The APK is published on the repository's [Releases](https://github.com/ccee2000/hexini-cast/releases) page:
+
+1. Download the latest `HexiniCast-1.11.300.apk` from Releases (signed with the author's own release key; if you previously installed a debug build, uninstall it first — later builds signed with the same key can be installed as an update).
+2. Allow "unknown sources / install unknown apps" when prompted.
+3. Grant photo, video and LAN access on first launch.
+
+> Source code is not provided in this repository. For source or secondary development, please contact the author.
+
+### Screenshots
+
+| Light mode | Dark mode |
+| --- | --- |
+| ![Main - light](docs/screenshots/screenshot_main_light_en.png) | ![Main - dark](docs/screenshots/screenshot_main_dark_en.png) |
+| ![Queue - light](docs/screenshots/screenshot_queue_light_en.png) | ![Queue - dark](docs/screenshots/screenshot_queue_dark_en.png) |
+
+### Known limitations
+
+- On some devices the system file picker's "Videos" category keeps spinning; switch to "All" (list view) or use the in-app media list.
+- Dolby Vision profile 5 (IPT) sources pushed to the HEVC base layer may look off-color; profile 8 decodes correctly.
+- Whether a DLNA device advances to the next item automatically depends on whether the TV / box supports the relevant AVTransport commands.
+- In desktop (2560×1440) mode the window follows the desktop size; the picture scales proportionally without distortion.
+- High-bitrate sources may buffer insufficiently, stall, or fail to start on some older devices when streamed directly over SMB (observed on some ColorOS-based devices; the higher the bitrate, the more likely it happens; stronger devices on the same Wi-Fi work fine). On such devices, save the video to local storage first.
+- Some devices do not register AC3 / E-AC3 / DTS audio decoders, so those tracks may play silently (the picture is unaffected); common codecs such as AAC / MP3 / Opus / FLAC work normally.
+
+### Third-party components
+
+The APK bundles the following open-source components, distributed under their own licenses:
+
+- [AndroidX](https://developer.android.com/jetpack/androidx), [Material Components for Android](https://github.com/material-components-android) — Apache-2.0.
+- [jcifs-ng](https://github.com/AgNO3/jcifs-ng) `2.1.10` (`eu.agno3.jcifs:jcifs-ng`) — SMB2/SMB3 client, **LGPL-2.1-or-later**; see that project for license text and source.
+
+### Disclaimer
+
+This is a personal hobby project provided "AS IS", without any express or implied warranty. Users bear the risks arising from its use.
+
+### About the author
+
+In my spare time, out of a love for design, photography and programming, I built this casting app with AI. It casts photos and videos from your phone or local network to a big screen or TV, so you can enjoy them in their true aspect ratio.
+
+Thanks for checking this out. Feel free to reach out with any feedback.
+
+- Author: Hexini (Coolapk)
+- Email: ccee2000@qq.com
+- GitHub: github.com/ccee2000/hexini-cast
+- © 2026 Hexini. All Rights Reserved.
 
 ## 中文
 
@@ -72,64 +145,13 @@ APK 内打包了以下开源组件，按其各自许可证发布：
 
 本项目为个人业余作品，按「现状（AS IS）」提供，不附带任何明示或暗示的担保；使用中产生的风险由使用者自行承担。
 
-## English
+### 关于作者
 
-### Features
+闲暇之余，出于对设计、摄影、编程的爱好，我借助 AI 做了这款投屏轮播小工具。它把手机和局域网里的照片和视频投到大屏或电视上，按真实比例欣赏高清画面。
 
-- **Multiple casting channels**: direct playback in a standalone window on an external display (HDMI / wired display), system wireless-display mirroring, and local-network DLNA push.
-- **Multiple file sources**: local gallery / file picker; SMB shared folders on your computer (streamed on demand, no full download).
-- **Playback queue**: multi-select to queue, play sequentially, optional loop mode, adjustable image dwell time (3 / 5 / 10 s or custom); the inline video bar supports pause / stop / seek.
-- **External-display output**: a standalone `Presentation` window on the secondary screen renders 1:1 at the panel's physical resolution; photos are rotated per EXIF and never stretched.
-- **Direct video decoding**: `MediaExtractor + MediaCodec` output to a `SurfaceView` keeps the source's original resolution; portrait sources are rotated, not squashed.
-- **mkv / AC3 fallback**: a minimal built-in Matroska demuxer feeds AC3 / EAC3 tracks to the system decoder; used when the system extractor drops audio, falling back to the system player if it fails.
-- **DLNA push**: SSDP scans TVs / boxes on the LAN; a local HTTP service registers files and pushes them over AVTransport with on-demand streaming.
+谢谢你愿意点开看看，有问题或建议欢迎随时联系～
 
-### Casting channels
-
-| Channel | Source | Notes |
-| --- | --- | --- |
-| External / wired display | App plays back directly in a window on the secondary screen | Output at the panel's real resolution — a 4K panel gets 3840×2160, no downscaling |
-| Wireless display | System screen mirroring | The system mirrors the whole screen; there is usually no dedicated audio track, so sound may come from the phone speaker |
-| Local-network DLNA | File URL pushed to the TV | The TV fetches and decodes the stream itself; photos / videos only, no screen mirroring, aspect ratio decided by the TV |
-
-### Requirements
-
-- Phone and TV / big screen on the same Wi-Fi LAN (DLNA / SMB).
-- Grant photo, video and LAN access on first launch; for long playlists, allow background activity and disable battery optimization.
-
-### Download & install
-
-The APK is published on the repository's [Releases](https://github.com/ccee2000/hexini-cast/releases) page:
-
-1. Download the latest `HexiniCast-1.11.300.apk` from Releases (signed with the author's own release key; if you previously installed a debug build, uninstall it first — later builds signed with the same key can be installed as an update).
-2. Allow "unknown sources / install unknown apps" when prompted.
-3. Grant photo, video and LAN access on first launch.
-
-> Source code is not provided in this repository. For source or secondary development, please contact the author.
-
-### Screenshots
-
-| Light mode | Dark mode |
-| --- | --- |
-| ![Main - light](docs/screenshots/screenshot_main_light.png) | ![Main - dark](docs/screenshots/screenshot_main_dark.png) |
-| ![Queue - light](docs/screenshots/screenshot_queue_light.png) | ![Queue - dark](docs/screenshots/screenshot_queue_dark.png) |
-
-### Known limitations
-
-- On some devices the system file picker's "Videos" category keeps spinning; switch to "All" (list view) or use the in-app media list.
-- Dolby Vision profile 5 (IPT) sources pushed to the HEVC base layer may look off-color; profile 8 decodes correctly.
-- Whether a DLNA device advances to the next item automatically depends on whether the TV / box supports the relevant AVTransport commands.
-- In desktop (2560×1440) mode the window follows the desktop size; the picture scales proportionally without distortion.
-- High-bitrate sources may buffer insufficiently, stall, or fail to start on some older devices when streamed directly over SMB (observed on some ColorOS-based devices; the higher the bitrate, the more likely it happens; stronger devices on the same Wi-Fi work fine). On such devices, save the video to local storage first.
-- Some devices do not register AC3 / E-AC3 / DTS audio decoders, so those tracks may play silently (the picture is unaffected); common codecs such as AAC / MP3 / Opus / FLAC work normally.
-
-### Third-party components
-
-The APK bundles the following open-source components, distributed under their own licenses:
-
-- [AndroidX](https://developer.android.com/jetpack/androidx), [Material Components for Android](https://github.com/material-components/material-components-android) — Apache-2.0.
-- [jcifs-ng](https://github.com/AgNO3/jcifs-ng) `2.1.10` (`eu.agno3.jcifs:jcifs-ng`) — SMB2/SMB3 client, **LGPL-2.1-or-later**; see that project for license text and source.
-
-### Disclaimer
-
-This is a personal hobby project provided "AS IS", without any express or implied warranty. Users bear the risks arising from its use.
+- 作者：河西尼（酷安）
+- 邮箱：ccee2000@qq.com
+- GitHub：github.com/ccee2000/hexini-cast
+- © 2026 河西尼　保留所有权利
